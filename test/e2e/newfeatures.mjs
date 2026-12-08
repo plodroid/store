@@ -44,24 +44,26 @@ const tickerText = p => p.locator("#announce .tk-group").first().innerText();
 await test("ticker: hidden when there is nothing to say", async ({ page: p }) => {
   assert.ok(await p.locator("#announce").isHidden());
 });
-await test("ticker: live event says '20% off for Iftar Week', then the owner's own lines scroll after it", async ({ page: p }) => {
+await test("ticker: live event says '20% off for Iftar Week' (still bar); the owner's lines are the promo banner, not in the bar", async ({ page: p }) => {
   await p.waitForSelector("#announce:not([hidden]) .tk-item");
   const t = await tickerText(p);
-  assert.match(t, /20% off for Iftar Week/); assert.match(t, /Free delivery over £30/); assert.match(t, /Open till 9pm/);
-  assert.ok(t.indexOf("Iftar") < t.indexOf("Free delivery"), "event first");
+  assert.match(t, /20% off for Iftar Week/); assert.doesNotMatch(t, /Free delivery/);
   assert.equal(await p.locator("#announce .tk-group").count(), 1);                  // one copy: the bar stands still
   assert.equal(await p.locator("#announce .tk-track").evaluate(e => getComputedStyle(e).animationName), "none");
+  assert.equal(await p.locator(".promo-title").innerText(), "Free delivery over £30");
+  assert.equal(await p.locator(".promo-sub").innerText(), "Open till 9pm");
 }, { seed: seedWith({ events: { e1: EV() } }, { announcement: "Free delivery over £30\nOpen till 9pm" }) });
 await test("ticker: an event's own 'scrolling bar text' replaces the default line", async ({ page: p }) => {
   await p.waitForSelector("#announce:not([hidden]) .tk-item");
   const t = await tickerText(p);
   assert.match(t, /Eid Mubarak: 30% off dates/); assert.doesNotMatch(t, /20% off for/);
 }, { seed: seedWith({ events: { e1: EV({ look: "eid", name: "Eid", ticker: "Eid Mubarak: 30% off dates" }) } }) });
-await test("ticker: a single short message is shown once, centred, and never repeated", async ({ page: p }) => {
-  await p.waitForSelector("#announce:not([hidden]) .tk-item");
-  assert.equal(await p.locator("#announce .tk-item").count(), 1);
-  const [l, r] = await p.evaluate(() => { const b = document.querySelector("#announce .tk-item").getBoundingClientRect(); return [b.left, innerWidth - b.right]; });
-  assert.ok(Math.abs(l - r) < 4, `not centred: ${l} vs ${r}`);
+await test("promo: the owner's message is one full-width banner inside the product grid, not in the top bar", async ({ page: p }) => {
+  await p.waitForSelector(".promo-title");
+  assert.ok(await p.locator("#announce").isHidden());
+  assert.equal(await p.locator("#grid > .promo").count(), 1);
+  assert.equal(await p.locator(".promo-title").innerText(), "Hello");
+  assert.equal(await p.locator(".promo-sub").count(), 0);
 }, { seed: seedWith({}, { announcement: "Hello" }) });
 
 /* ── order progress bar ──────────────────────────────── */
@@ -206,12 +208,9 @@ await test("language: Arabic flips the page right-to-left; the scrolling bar kee
   const x = await p.evaluate(() => [document.querySelector(".brand").getBoundingClientRect().left, document.querySelector("#cartBtn").getBoundingClientRect().left]);
   assert.ok(x[0] > x[1], "logo on the right, basket on the left");
   assert.ok(!(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)), "no sideways scroll");
-  await p.waitForSelector("#announce .tk-item");
-  const pos = async () => p.locator("#announce .tk-item").first().evaluate(e => e.getBoundingClientRect().left);
-  const a = await pos(); await p.waitForTimeout(700); const b = await pos();
-  assert.notEqual(a, b);
-  const vis = await p.evaluate(() => { const r = document.querySelector("#announce").getBoundingClientRect(); return [...document.querySelectorAll("#announce .tk-item")].some(e => { const q = e.getBoundingClientRect(); return q.right > 0 && q.left < r.right; }); });
-  assert.ok(vis, "ticker has text on screen");
+  await p.waitForSelector(".promo-title");
+  const q = await p.locator(".promo").evaluate(e => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; });
+  assert.ok(q, "promo banner fits the screen in Arabic");
   await langPick(p, "en"); assert.equal(await p.locator("html").getAttribute("dir"), "ltr");
 }, { seed: seedWith({}, { announcement: "Free delivery over £30" }) });
 await test("language: US English says cart; ticker + tracker text follow the language", async ({ page: p }) => {

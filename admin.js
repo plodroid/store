@@ -1030,7 +1030,7 @@ function settingsView() {
       <label class="inp"><span>Shop name</span><input name="storeName" maxlength="60" value="${esc(s.storeName || "")}"></label>
       <label class="inp"><span>Headline</span><input name="heroTitle" maxlength="120" value="${esc((s.heroTitle || "").replace(/\n/g, " "))}"></label>
       <label class="inp"><span>Sub-headline</span><input name="heroSubtitle" maxlength="200" value="${esc(s.heroSubtitle || "")}"></label>
-      <label class="inp"><span>Scrolling bar at the top <em>(optional, one message per line)</em></span><textarea name="announcement" rows="3" maxlength="400" placeholder="Free shipping over £30&#10;Closed on Sunday">${esc(s.announcement || "")}</textarea></label>
+      <label class="inp"><span>Promo banner in the middle of the shop <em>(optional: line 1 is the big text, line 2 the small text)</em></span><textarea name="announcement" rows="3" maxlength="400" placeholder="Free pickup&#10;Order online, collect it from the shop">${esc(s.announcement || "")}</textarea></label>
       <label class="inp"><span>WhatsApp link <em>(optional)</em></span><input name="whatsapp" maxlength="200" value="${esc(s.whatsapp || "")}" placeholder="https://wa.me/447123456789"></label>
       <h3 class="gap">How customers get their order</h3>
       <label class="check"><input type="checkbox" name="collection" ${s.collection !== false ? "checked" : ""}><span>Pick-up from the shop</span></label>

@@ -382,9 +382,16 @@ function reveal(root, animate) {
   $$("img[data-fallback]", root).forEach(img => img.addEventListener("error", onImgError, { once: true }));
 }
 
-/** Scrolling top bar: what the live events say first, then the owner's own messages. */
+/** Top bar: only what the live events say. The owner's own message ("Free pickup") is the promo banner in the middle of the grid. */
 function renderTicker() {
-  paintTicker($("#announce"), [...liveEvents(S.events).map(tickerText), ...splitMessages(S.site.announcement)]);
+  paintTicker($("#announce"), liveEvents(S.events).map(tickerText));
+}
+
+/** The owner's message as a banner: first line is the headline, an optional second line sits under it. */
+function promoHtml() {
+  const [head, sub] = splitMessages(S.site.announcement);
+  if (!head) return "";
+  return `<aside class="promo" aria-label="${esc(head)}"><span class="promo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg></span><span class="promo-tx"><b class="promo-title">${esc(head)}</b>${sub ? `<span class="promo-sub">${esc(sub)}</span>` : ""}</span></aside>`;
 }
 
 /** The live event's banner + page look. Only repaints when the event itself changed. */
@@ -460,7 +467,10 @@ function renderShop(animate) {
   const cat = S.categories.find(c => c.id === S.cat);
   $("#shopTitle").textContent = S.q.trim() ? `Results for “${S.q.trim()}”` : cat ? cat.name : "All products";
   $("#resultCount").textContent = `${items.length} ${items.length === 1 ? "item" : "items"}`;
-  const html = items.map((p, i) => tile(p, i)).join("");
+  const cells = items.map((p, i) => tile(p, i));
+  const promo = S.q.trim() ? "" : promoHtml();
+  if (promo && cells.length) cells.splice(cells.length >= 8 ? cells.length >> 1 : cells.length, 0, promo);   // halfway down the shop
+  const html = cells.join("");
   const changed = grid.dataset.h !== html;
   if (changed) { grid.innerHTML = html; grid.dataset.h = html; }
 
