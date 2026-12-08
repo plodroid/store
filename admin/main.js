@@ -15,7 +15,7 @@ const msg = (t, bad) => { const el = $("#gateMsg"); el.textContent = t; el.class
 let step = "start";
 const env = () => `${native ? "app" : "browser"} · ${(navigator.userAgent.match(/Chrome\/(\d+)/) || [])[1] ? "webview " + navigator.userAgent.match(/Chrome\/(\d+)/)[1] : "unknown webview"} · ${navigator.onLine ? "online" : "OFFLINE"}`;
 const why = e => { const el = $("#gateWhy"); if (el) { el.textContent = e ? `${e.code || e.name || "error"}: ${String(e.message || e).slice(0, 160)}\nstep: ${step} · ${env()}` : ""; el.hidden = !e; } };
-const gate = on => { $("#gate").hidden = !on; $("#admin").hidden = on; if (on) document.title = "Manage shop · Bee Hive"; };
+const gate = on => { $("#gate").hidden = !on; $("#admin").hidden = on; if (on) document.title = "Manage shop · Beehive La Ruche"; };
 
 async function main() {
   wireDialogs();

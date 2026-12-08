@@ -98,7 +98,7 @@ function paintDot() {
   if (dot) dot.hidden = !(a.newOrders || a.unread);
   const btn = $("#manageBtn");
   if (btn) btn.title = a.newOrders || a.unread ? `${a.newOrders} new order(s), ${a.unread} unread message(s)` : "";
-  if (X && X.page) document.title = (a.newOrders || a.unread ? `(${a.newOrders + a.unread}) ` : "") + "Manage shop · Bee Hive";
+  if (X && X.page) document.title = (a.newOrders || a.unread ? `(${a.newOrders + a.unread}) ` : "") + "Manage shop · Beehive La Ruche";
 }
 
 let audio;

@@ -152,7 +152,7 @@ button.stat:active { transform: scale(.98); }
 .gate { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; }
 .gate[hidden] { display: none; }
 .gate-card { width: min(100%, 360px); display: grid; justify-items: center; gap: 10px; text-align: center; }
-.gate-brand { height: 64px; margin: 0 0 4px; color: var(--text); }
+.gate-brand { height: 86px; margin: 0 0 4px; color: var(--text); }
 .gate-brand .wordmark { height: 100%; }
 .gate-card h1 { font-size: 26px; }
 .gate-sub { margin: -4px 0 8px; color: var(--muted); }
@@ -391,3 +391,4 @@ html.native-dock .adm-main { padding-bottom: calc(var(--dock-h, 0px) + 16px); }
 .ship-set h4 { margin: 18px 0 8px; font-size: 14px; }
 .ship-to { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0 12px; max-height: 190px; overflow: auto; }
 .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 10px; }
+.wm-sub { font: 700 19px/1 var(--font, inherit); letter-spacing: .32em; fill: var(--accent-ink, #8A5700); }

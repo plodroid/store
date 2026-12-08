@@ -37,7 +37,7 @@ window.STORE_PATHS = {
 
 /* Used until settings/site loads. The owner app edits these live. */
 window.STORE_DEFAULTS = {
-  storeName:    "Bee Hive",
+  storeName:    "Beehive La Ruche",
   heroTitle:    "New in store",
   heroSubtitle: "",
   announcement: "",
