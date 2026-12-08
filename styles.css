@@ -186,15 +186,13 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 /* ── header ─────────────────────────────────────────── */
 .nav { position: sticky; top: 0; z-index: 50; transition: background-color .3s ease, box-shadow .3s ease; }
 .nav.scrolled { background-color: var(--glass-fill); -webkit-backdrop-filter: blur(18px) saturate(var(--sat)); backdrop-filter: blur(18px) saturate(var(--sat)); box-shadow: 0 1px 0 var(--line); }
-.ticker { overflow: hidden; font-size: 13px; font-weight: 550; color: var(--honey-ink); background: var(--honey); white-space: nowrap; }
-.tk-track { display: flex; width: max-content; padding: 8px 0; animation: tk var(--dur, 20s) linear infinite; will-change: transform; }
-.tk-group { display: flex; flex: none; align-items: center; }
+.ticker { overflow: hidden; font-size: 13px; font-weight: 550; color: var(--honey-ink); background: var(--honey); direction: ltr; }
+/* the top bar stands still: the messages sit centred, and wrap onto a second line on a narrow screen */
+.tk-track { display: flex; justify-content: center; flex-wrap: wrap; padding: 8px 12px; }
+.tk-group { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
 .tk-item { padding: 0 14px; }
 .tk-dot { width: 6px; height: 6px; background: currentColor; opacity: .55; transform: rotate(45deg); flex: none; }
-.ticker:hover .tk-track, .ticker:focus-within .tk-track { animation-play-state: paused; }
-@keyframes tk { to { transform: translateX(-50%); } }
-.ticker { direction: ltr; }   /* the marquee always scrolls the same way; Arabic text still reads right-to-left inside it */
-@media (prefers-reduced-motion: reduce) { .tk-track { animation: none; width: auto; justify-content: center; flex-wrap: wrap; } .tk-group[aria-hidden] { display: none; } }
+.tk-dot:last-child { display: none; }
 .netbar { padding: 8px 16px; text-align: center; font-size: 13px; color: var(--text); background: var(--warn-bg); border-bottom: 1px solid var(--line); }
 .nav-inner { min-height: 62px; display: flex; align-items: center; gap: 10px; }
 .brand { flex: none; display: block; height: 30px; color: var(--text); }
@@ -438,6 +436,12 @@ html.native-dock .dock { visibility: hidden; pointer-events: none; }
 @media (min-width: 640px) { .rail { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 639px) { .rail .tile:nth-child(n+5) { display: none; } }
 .page-head { display: flex; align-items: center; gap: 10px; margin: 14px 0 16px; }
+/* about us */
+.about { max-width: 640px; padding-bottom: 48px; }
+.about h2 { margin: 28px 0 6px; font-size: 1.05rem; letter-spacing: -.01em; }
+.about p { margin: 0 0 12px; line-height: 1.6; }
+.about .about-lead { font-size: 1.15rem; line-height: 1.5; margin: 8px 0 4px; }
+.about .btn-ghost { margin-top: 20px; }
 .page-title { font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: -.03em; }
 .page-head .muted { margin-left: auto; font-size: 13.5px; }
 

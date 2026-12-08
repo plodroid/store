@@ -49,20 +49,19 @@ await test("ticker: live event says '20% off for Iftar Week', then the owner's o
   const t = await tickerText(p);
   assert.match(t, /20% off for Iftar Week/); assert.match(t, /Free delivery over £30/); assert.match(t, /Open till 9pm/);
   assert.ok(t.indexOf("Iftar") < t.indexOf("Free delivery"), "event first");
-  assert.equal(await p.locator("#announce .tk-group").first().getAttribute("aria-hidden"), null);
-  assert.equal(await p.locator("#announce .tk-group[aria-hidden]").count(), 1);     // the second copy is hidden from screen readers
-  assert.notEqual(await p.locator("#announce .tk-track").evaluate(e => getComputedStyle(e).animationName), "none");
+  assert.equal(await p.locator("#announce .tk-group").count(), 1);                  // one copy: the bar stands still
+  assert.equal(await p.locator("#announce .tk-track").evaluate(e => getComputedStyle(e).animationName), "none");
 }, { seed: seedWith({ events: { e1: EV() } }, { announcement: "Free delivery over £30\nOpen till 9pm" }) });
 await test("ticker: an event's own 'scrolling bar text' replaces the default line", async ({ page: p }) => {
   await p.waitForSelector("#announce:not([hidden]) .tk-item");
   const t = await tickerText(p);
   assert.match(t, /Eid Mubarak: 30% off dates/); assert.doesNotMatch(t, /20% off for/);
 }, { seed: seedWith({ events: { e1: EV({ look: "eid", name: "Eid", ticker: "Eid Mubarak: 30% off dates" }) } }) });
-await test("ticker: the bar is as wide as the screen with a single short message (no gap in the loop)", async ({ page: p }) => {
+await test("ticker: a single short message is shown once, centred, and never repeated", async ({ page: p }) => {
   await p.waitForSelector("#announce:not([hidden]) .tk-item");
-  await p.waitForTimeout(150);
-  const [g, w] = await p.evaluate(() => [document.querySelector("#announce .tk-group").scrollWidth, innerWidth]);
-  assert.ok(g >= w, `group ${g} < screen ${w}`);
+  assert.equal(await p.locator("#announce .tk-item").count(), 1);
+  const [l, r] = await p.evaluate(() => { const b = document.querySelector("#announce .tk-item").getBoundingClientRect(); return [b.left, innerWidth - b.right]; });
+  assert.ok(Math.abs(l - r) < 4, `not centred: ${l} vs ${r}`);
 }, { seed: seedWith({}, { announcement: "Hello" }) });
 
 /* ── order progress bar ──────────────────────────────── */

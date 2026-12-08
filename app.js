@@ -9,7 +9,7 @@ import { $, $$, esc, store, money, pence, reduced, uid, openDialog, closeDialog,
 import { createAuth } from "./auth.js?v=33";
 import { validatePhone, PHONE_HELP, formatAddress, countryName } from "./address.js?v=1";
 import { liveEvents, withEvents, applyTheme, paintMeta, heroHtml, heroVars, tickerText } from "./events.js?v=16";
-import { paintTicker, splitMessages, resetTicker } from "./ticker.js?v=16";
+import { paintTicker, splitMessages, resetTicker } from "./ticker.js?v=17";
 import { initI18n } from "./i18n.js?v=19";
 import { EASYSHIP } from "./features.js?v=1";
 import { trackerHtml } from "./flow.js?v=17";
@@ -249,6 +249,7 @@ function route() {
   const m = h.match(/^#\/p\/([^/?#]+)/);
   if (m) return { name: "product", id: decodeURIComponent(m[1]) };
   if (h === "#/saved") return { name: "saved" };
+  if (h === "#/about") return { name: "about" };
   return { name: "shop", anchor: h === "#shop" };
 }
 
@@ -258,8 +259,9 @@ function showView(scroll = true) {
   $("#vShop").hidden = r.name !== "shop";
   $("#vProduct").hidden = r.name !== "product";
   $("#vSaved").hidden = r.name !== "saved";
+  $("#vAbout").hidden = r.name !== "about";
   document.body.dataset.view = r.name;
-  if (r.name !== "product") setTitle(r.name === "saved" ? "Saved items" : "");
+  if (r.name !== "product") setTitle(r.name === "saved" ? "Saved items" : r.name === "about" ? "About us" : "");
   render(false);
   paintDock();
   if (!scroll) return;

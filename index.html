@@ -29,7 +29,7 @@
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js">
-<link rel="stylesheet" href="./styles.css?v=34">
+<link rel="stylesheet" href="./styles.css?v=35">
 <link rel="stylesheet" href="./events.css?v=16">
 </head>
 
@@ -158,6 +158,22 @@
   <!-- ═════ product page ═════ -->
   <div id="vProduct" hidden><div class="wrap" id="pp"></div></div>
 
+  <!-- ═════ about us ═════ -->
+  <div id="vAbout" hidden>
+    <div class="wrap about">
+      <div class="page-head"><a class="icon-btn glass-s back" href="#/" aria-label="Back to the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></a>
+        <h1 class="page-title">About us</h1></div>
+      <p class="about-lead">We bring drinks and products from Algeria, and good things from other countries too, and we bring them here to you.</p>
+      <h2>What we bring</h2>
+      <p>Soft drinks and teas people grew up with, perfumes, kitchenware and tea glasses. Things that are hard to find in one place, gathered into one shop.</p>
+      <h2>Where it comes from</h2>
+      <p>Mostly Algeria, and from other countries as well. We choose what we bring and bring it over so you don't have to look for it.</p>
+      <h2>How you get it</h2>
+      <p>Order online, then pick it up from the shop for free, or let us ship it to you.</p>
+      <a class="btn-ghost" href="#/">Browse the shop</a>
+    </div>
+  </div>
+
   <!-- ═════ saved items ═════ -->
   <div id="vSaved" hidden>
     <div class="wrap">
@@ -186,8 +202,9 @@
         <a id="contact" class="footer-link" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a>
       </nav>
       <div class="foot-col foot-about">
-        <h3>About the shop</h3>
+        <h3>About us</h3>
         <p class="footer-note"><span id="footerBlurb"></span><span id="footerHow"></span></p>
+        <a class="footer-link" href="#/about">Read about us</a>
         <button class="footer-link" id="themeBtn2" type="button">Dark mode</button>
       </div>
     </div>
@@ -394,6 +411,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="./firebase-config.js?v=18"></script>
-<script type="module" src="./app.js?v=38"></script>
+<script type="module" src="./app.js?v=39"></script>
 </body>
 </html>

@@ -1,5 +1,4 @@
-/* The scrolling bar at the top of the shop: live event offers first, then the owner's own messages.
-   Plain CSS animation (transform only, so it stays smooth on phones); paused on hover/focus and still for people who asked for less motion. */
+/* The bar at the top of the shop: live event offers first, then the owner's own messages. It does not move. */
 import { esc } from "./ui.js?v=16";
 
 let last = "";
@@ -13,15 +12,7 @@ export function paintTicker(el, items) {
   el.hidden = !list.length;
   if (!list.length) { el.innerHTML = ""; return; }
   const dot = `<i class="tk-dot" aria-hidden="true"></i>`;
-  const group = n => `<div class="tk-group"${n ? ` aria-hidden="true"` : ""}>${list.map(s => `<span class="tk-item">${esc(s)}</span>${dot}`).join("")}</div>`;
-  el.innerHTML = `<div class="tk-track">${group(0)}${group(1)}</div>`;
-  // one group must be wider than the screen, or the loop would show a gap: repeat the messages until it is
-  requestAnimationFrame(() => {
-    const track = el.firstElementChild, g = track && track.firstElementChild; if (!g) return;
-    const w = g.scrollWidth || 1, need = Math.min(40, Math.max(1, Math.ceil((el.clientWidth + 40) / w)));
-    if (need > 1) { for (const grp of track.children) grp.innerHTML = grp.innerHTML.repeat(need); }
-    track.style.setProperty("--dur", `${Math.max(14, Math.round((g.scrollWidth * 1) / 55))}s`);   // ~55px per second
-  });
+  el.innerHTML = `<div class="tk-track"><div class="tk-group">${list.map(s => `<span class="tk-item">${esc(s)}</span>${dot}`).join("")}</div></div>`;
 }
 
 /** Owner's messages: one per line (or separated by " | "). */
