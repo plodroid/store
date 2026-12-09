@@ -543,7 +543,6 @@ function renderProduct() {
   const asked = S.alerts.has(p.id);
   const f = fulfil();
   const facts = [
-    f.collection && "Pick up from the shop once it's confirmed",
     f.shipping && `Tracked shipping to ${f.countries}${f.freeOver ? `, free over ${money(f.freeOver)}` : ""}`,
   ].filter(Boolean);
   const more = related(p);

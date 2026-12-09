@@ -200,7 +200,7 @@ await test("language: French translates the page, toasts and basket; survives re
   assert.equal(await p.locator("html").getAttribute("lang"), "en-GB");
   assert.equal(await p.locator("#langBtn .lang-code").innerText(), "EN");
 });
-await test("language: Arabic flips the page right-to-left; the scrolling bar keeps moving", async ({ page: p }) => {
+await test("language: Arabic flips the page right-to-left; the promo banner still fits", async ({ page: p }) => {
   await langPick(p, "ar");
   assert.equal(await p.locator("html").getAttribute("dir"), "rtl");
   assert.equal(await p.locator("html").getAttribute("lang"), "ar");

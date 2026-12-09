@@ -500,11 +500,7 @@ html.native-dock .dock { visibility: hidden; pointer-events: none; }
 .pp-actions .btn-primary.on { background: var(--surface-3); color: var(--text); }
 .pp-actions .btn-primary.done { background: var(--ok); color: #fff; }
 @media (max-width: 899px) {
-  #vProduct { padding-bottom: 104px; }
-  .pp-actions {
-    position: fixed; z-index: 48; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); padding: 8px; border-radius: 999px;
-    background-color: var(--glass-strong); -webkit-backdrop-filter: blur(18px) saturate(var(--sat)); backdrop-filter: blur(18px) saturate(var(--sat)); box-shadow: var(--glass-edge), var(--glass-drop);
-  }
+  .pp-actions { margin-top: 22px; }   /* sits under the product and scrolls with the page */
   body[data-view="product"] .nav, body[data-view="product"] .dock { display: none; }
   body[data-view="product"] { --dock-h: 0px; }
   .pp-sub { display: none; }
@@ -514,7 +510,7 @@ html.native-dock .dock { visibility: hidden; pointer-events: none; }
   .pp-float { display: none; }
   .pp { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
   .pp-media { margin: 0; border-radius: 32px; }
-  .pp-info { position: sticky; top: calc(var(--nav-h) + 24px); padding-top: 0; }
+  .pp-info { padding-top: 0; }
   .pp-actions { margin-top: 26px; }
   .pp-sub { margin-top: 16px; display: flex; gap: 8px; }
   .pp-save { height: 40px; padding: 0 16px 0 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; background: var(--surface); border: 1px solid var(--line-2); }
